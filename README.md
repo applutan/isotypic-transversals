@@ -98,7 +98,7 @@ The concept of a transversal (or System of Distinct Representatives, SDR) has a 
 In a **compatible composition transversal**, the transversal is constrained to be an inscribed cyclic polygon $G(o, \gamma) \subset \mathbb{Z}\_n$ whose cyclic step differences $(\gamma_1, \dots, \gamma_k)$ must form an exact permutation of the block cardinalities $(|m_1|, \dots, |m_k|)$. This metric and algebraic coupling introduces rigid modular constraints:
 - **Obstructions $Z(n)$ ([OEIS A401781](https://oeis.org/A401781))**: Unlike classical unconstrained transversals where every partition trivially has solutions, matching cyclic distances creates geometric obstructions. Blocks can group elements in ways that forbid the required distances (for example, when antipodal pairs are grouped together, or when singletons bound consecutive step lengths), producing the non-trivial obstruction landscape $Z(n)$.
 - **Closed-Form Counting $K(n)$ ([OEIS A401780](https://oeis.org/A401780))**: Despite individual obstructions, reversing summation order via bipartite incidence duality completely decouples the metric geometry in aggregate, yielding the exact closed-form Enumeration Theorem.
-- **Dihedral Invariance and Fripertinger's Mosaics ([OEIS A084708](https://oeis.org/A084708))**: Admitting a compatible transversal is strictly invariant under the dihedral group $D_n$ (rotations and reflections). Hence, the isometry classes of set partitions on $\mathbb{Z}_n$—first enumerated by Harald Fripertinger (1997) and catalogued in Wim Meeussen's A084708—partition cleanly into solvable orbits $O_{\mathrm{sol}}(n)$ and obstruction orbits $O_{\mathrm{obs}}(n)$.
+- **Dihedral Invariance and Fripertinger's Mosaics ([OEIS A084708](https://oeis.org/A084708))**: Admitting a compatible transversal is strictly invariant under the dihedral group $D_n$ (rotations and reflections). Hence, the isometry classes of set partitions on $\mathbb{Z}\_n$—first enumerated by Harald Fripertinger (1997) and catalogued in Wim Meeussen's A084708—partition cleanly into solvable orbits $O\_{\mathrm{sol}}(n)$ and obstruction orbits $O\_{\mathrm{obs}}(n)$.
 
 ---
 
@@ -229,30 +229,6 @@ $$
 $$
 R(n, n - 2) = (n - 2)^2 \left[ 1 + \frac{(n - 3)^2}{2} \right]
 $$
-
-### Strict Log-Concavity, Unimodality, and the Parity-Weaving Law
-
-The transversal numbers $R(n, k)$ share the unimodal characteristics of Stirling numbers while exhibiting a distinct parity-dependent interlacing:
-
-1. **Strict Log-Concavity**: For all $n \ge 1$ and $1 < k < n$:
-
-$$
-R(n, k)^2 > R(n, k-1) \cdot R(n, k+1)
-$$
-
-Every quotient $R(n, k)^2 / [R(n, k-1) R(n, k+1)]$ is strictly $> 1$. Consequently, the sequence $k \mapsto R(n, k)$ is **strictly unimodal**, possessing a unique maximum with no local dips.
-
-2. **Rightward Mode Shift**: The modal block count $k\_{\max}(n) = \mathrm{argmax}\_k R(n, k)$ satisfies $k\_{\max}(n) \ge k\_{\mathrm{Stir}}(n)$, shifting rightward by $+1$ across lattice orders such as $n \in \{4, 9, 12, 15, 17, 21, 24\}$. This is driven by the quadratic composition factor $c\_\lambda^2 = (k! / \prod m\_i!)^2$, which systematically elevates partitions with large block counts $k$.
-
-3. **The Parity-Weaving Law**: While the global sum strictly satisfies $K(n) > B_n$ for all $n \ge 3$, individual strata interlace according to parity:
-   - For odd $n$, $R(n, 2) = 2^{n-1} = S(n, 2) + 1 > S(n, 2)$, where $S(n, k) = {n \brace k}$ denotes the Stirling numbers of the second kind. **There is no weaving on odd lattices**: $R(n, k) \ge S(n, k)$ across all $1 \le k \le n$.
-   - For even $n$ ($n \ge 4$), the equitable partition $(n/2, n/2)$ has $c_\lambda = 1$ rather than $2$, causing a central binomial deficit:
-
-$$
-R(n, 2) - S(n, 2) = 1 - \binom{n-2}{n/2 - 1} < 0
-$$
-
-   - This creates an **exact single cross-over point** between $k=2$ and $k=3$: $R(n, 2) < S(n, 2)$, but $R(n, k) > S(n, k)$ for all $3 \le k \le n-1$.
 
 ---
 
@@ -453,5 +429,5 @@ g++ -O3 -march=native -fopenmp fast_census.cpp -o fast_census
   - [A000110](https://oeis.org/A000110): Bell or exponential numbers: number of ways to partition a set of $n$ labeled elements.
   - [A084708](https://oeis.org/A084708): Number of set partitions of $\{1, \dots, n\}$ up to rotations and reflections (Wim Meeussen, 2003).
   - [A401780](https://oeis.org/A401780): Canonical composition transversals on cyclic lattices.
-  - [A401781](https://oeis.org/A401781): Number of set partitions of $\mathbb{Z}_n$ admitting no compatible composition transversal.
+  - [A401781](https://oeis.org/A401781): Number of set partitions of $\mathbb{Z}\_n$ admitting no compatible composition transversal.
 
